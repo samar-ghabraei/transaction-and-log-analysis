@@ -1,0 +1,10 @@
+services:
+  transaction-python:
+    image: iran-mortality-data-analysis-python-app:latest
+    container_name: transaction-analysis-python
+    ports:
+      - "8890:8888"
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    command: bash -c "pip install --no-cache-dir chardet persiantools && tail -f /dev/null"
